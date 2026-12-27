@@ -1,0 +1,106 @@
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pallet Quantity Calculator</title>
+<style>
+    
+:root{--navy:#102b46;--blue:#1769aa;--pale:#eef5fb;--ink:#172536;--muted:#65758a;--line:#dce5ee;--green:#13795b}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:var(--ink);font:15px/1.45 Arial,sans-serif}
+header{background:linear-gradient(120deg,#102b46,#1769aa);color:white;padding:26px max(20px,calc((100% - 1100px)/2))}
+header h1{font-size:24px;margin:0 0 5px}header p{margin:0;color:#dceafa}
+main{max-width:1100px;margin:24px auto;padding:0 18px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 5px 18px #102b460a}
+h2{font-size:18px;margin:0 0 15px}.controls{display:grid;grid-template-columns:2fr 1fr auto;gap:12px;align-items:end}
+label{display:block;font-size:13px;font-weight:700;color:#40536a;margin-bottom:6px}
+input,select{width:100%;padding:12px;border:1px solid #cbd7e3;border-radius:8px;background:white;font-size:15px;color:var(--ink)}
+button{border:0;border-radius:8px;padding:12px 18px;background:var(--blue);color:white;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(.94)}button.secondary{background:#e9eff5;color:#23384d}
+.product-meta{color:var(--muted);font-size:13px;margin-top:12px;min-height:18px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.metric{background:var(--pale);border-radius:10px;padding:14px}.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{font-size:23px;display:block;margin-top:4px;color:var(--navy)}
+.note{font-size:12px;color:var(--muted);margin:12px 0 0}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:650px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line)}th{font-size:12px;color:#607287;background:#f7f9fc}td.num{text-align:right;font-variant-numeric:tabular-nums}
+.empty{text-align:center;color:var(--muted);padding:24px}
+@media(max-width:700px){.controls{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}header h1{font-size:20px}}
+</style></head><body>
+<header><h1>Pallet Quantity Calculator</h1><p>Search a product, enter the quantity in cases, and calculate pallet requirement and weight.</p></header>
+<main>
+<section class="panel">
+<h2>1. Product &amp; quantity</h2>
+<div class="controls">
+<div><label for="product">Search product (code or description)</label><input id="search" list="productList" placeholder="Type product code or name..." autocomplete="off"><datalist id="productList"><option value="9040 — Coke 185ml 24 Perfect CAN"></option><option value="9041 — Sprite 185ml 24 Perfect CAN"></option><option value="9042 — Fanta Orange 185ml 24 Perfect CAN"></option><option value="4826 — MiCS (Coke+Sprite+Orange) 185ml"></option><option value="4223 — Coke 330ml 24 Sleek CAN SF"></option><option value="1746 — Coke Light 330ml 24 Sleek CAN SF"></option><option value="1538 — Coke Zero 330ml 24 Sleek CAN SF"></option><option value="4879 — Sprite 330ml 24 Sleek CAN SF"></option><option value="8998 — Sprite Chill Lemon 330ml 4x6 Sleek CAN SF"></option><option value="2737 — Fanta Orange 330ml 24 Sleek CAN SF"></option><option value="6386 — Fanta Grape 330ml 24 C Sleek CAN"></option><option value="4686 — Samurai Strawberry 330ml 24 Sleek CAN"></option><option value="3406 — F. Fruit Punch 330ml 24 Sleek CAN SF"></option><option value="3896 — Schweppes Soda 330ml 24 C Sleek CAN"></option><option value="1395 — Schweppes Lemon CAN 330ml 24 Sleek"></option><option value="4656 — Schweppes Tonic 330ml 24 Sleek CAN SF"></option><option value="3696 — Schweppes Ginger Ale 330ml 24 C Sleek CAN"></option><option value="7896 — Aquarius 330ml 24 Sleek CAN"></option><option value="4229 — Coke 330ml (5+1)*4 Can"></option><option value="4232 — Sprite 330ml (5+1)*4 Can"></option><option value="4233 — Fanta Orange 330ml (5+1)*4 Can"></option><option value="4234 — Fanta Punch 330ml (5+1)*4 Can"></option><option value="4235 — Fanta Grape 330ml (5+1)*4 Can"></option><option value="4326 — Monster Ultra Zero Sugar 355ml 24 CAN"></option><option value="4327 — Monster Green 355ml 24 CAN"></option><option value="2789 — Dasani Still 350ml 24 SW NP 4x6"></option><option value="1742 — Coke 390ml 4x6P PET SF"></option><option value="3926 — Aquarius 390ml - 12pack"></option><option value="3801 — Coke 380ml 12pack"></option><option value="2326 — Sprite 380ml - 12pack"></option><option value="2327 — Fanta Orange 380ml - 12pack"></option><option value="1271 — Coke 500ml - 12pack"></option><option value="4894 — Samurai Strawberry 480ml 4X6"></option><option value="9029 — Fuze Tea Lemongrass 485ml 4x6 PET SF"></option><option value="9225 — Fuze Tea Jasmine Lychee Honey 485ml"></option><option value="2613 — Fuze Tea Mixed Berry Tea 485ml 4x6"></option><option value="2524 — Dasani 500ml - 12P"></option><option value="2736 — Dasani 500ml 4X6P PET SF"></option><option value="5500 — Dasani 500ml - 12P"></option><option value="5501 — Dasani 500ml 4X6P PET SF"></option><option value="4195 — Coke 600ml 24 NP 4x6 KH"></option><option value="5801 — Coke 580ml 12pack"></option><option value="1108 — Coke 1.5L 6"></option><option value="2090 — Sprite 1.5L 6"></option><option value="3089 — Fanta Orange 1.5L"></option><option value="3497 — Fanta Fruit Punch 1.5L"></option><option value="3214 — Fanta Grape 1.5L 6 NP SW"></option><option value="2724 — Dasani Still 1.5L 6 SW NP"></option><option value="1263 — Coke 2.25L 6"></option><option value="4883 — Sprite 2.25L 6 SW NP"></option><option value="2483 — Fanta Orange 2.25L 6 SW NP"></option><option value="6387 — Fanta Fruit Punch 2.25L 6 SW NP"></option><option value="1826 — Fanta Grape 2.25L 6 SW NP"></option><option value="1067 — Coke BIB 20L PM"></option><option value="2400 — Sprite BIB 10L PM"></option><option value="3300 — Fanta Orange BIB 10L PM"></option><option value="1371 — Coke 19L Premix"></option><option value="2070 — Sprite 19L Premix"></option></datalist></div>
+<div><label for="qty">Quantity (cases)</label><input id="qty" type="number" min="0" step="1" placeholder="Enter cases"></div>
+<div><button id="calc">Calculate</button></div>
+</div>
+<div class="product-meta" id="meta">Choose a product from the suggestions, then enter the number of cases.</div>
+<div class="cards">
+<div class="metric"><small>Cases per pallet</small><strong id="cpp">—</strong></div>
+<div class="metric"><small>Pallets required</small><strong id="pallets">—</strong></div>
+<div class="metric"><small>Total weight</small><strong id="weight">—</strong></div>
+<div class="metric"><small>Full pallets + loose cases</small><strong id="split">—</strong></div>
+</div>
+<p class="note">Pallets required is rounded up to a whole pallet. Weight is calculated from the sheet's “Weight/Pack (kg)” × entered cases. “Loose cases” means cases remaining after full pallets.</p>
+</section>
+<section class="panel">
+<h2>2. Calculation list</h2>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Product</th><th class="num">Qty (cases)</th><th class="num">Pallets needed</th><th class="num">Total weight (kg)</th><th></th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">No products added yet.</td></tr></tbody></table></div>
+<div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button class="secondary" id="clear">Clear list</button><button id="csv">Export CSV</button></div>
+</section>
+<p class="note">Data transcribed from the product/pallet reference images supplied in this chat. Please verify against your latest approved master data before operational use. Rows with missing or unclear weight data in the source are not included.</p>
+</main>
+<script>
+const products = [["9040", "Coke 185ml 24 Perfect CAN", "185ml", 240, 5.0], ["9041", "Sprite 185ml 24 Perfect CAN", "185ml", 240, 4.8], ["9042", "Fanta Orange 185ml 24 Perfect CAN", "185ml", 240, 4.8], ["4826", "MiCS (Coke+Sprite+Orange) 185ml", "185ml", 240, 4.8], ["4223", "Coke 330ml 24 Sleek CAN SF", "330ml", 143, 8.7], ["1746", "Coke Light 330ml 24 Sleek CAN SF", "330ml", 143, 8.4], ["1538", "Coke Zero 330ml 24 Sleek CAN SF", "330ml", 143, 8.4], ["4879", "Sprite 330ml 24 Sleek CAN SF", "330ml", 143, 9.0], ["8998", "Sprite Chill Lemon 330ml 4x6 Sleek CAN SF", "330ml", 143, 9.0], ["2737", "Fanta Orange 330ml 24 Sleek CAN SF", "330ml", 143, 9.0], ["6386", "Fanta Grape 330ml 24 C Sleek CAN", "330ml", 143, 9.0], ["4686", "Samurai Strawberry 330ml 24 Sleek CAN", "330ml", 143, 9.0], ["3406", "F. Fruit Punch 330ml 24 Sleek CAN SF", "330ml", 143, 9.0], ["3896", "Schweppes Soda 330ml 24 C Sleek CAN", "330ml", 143, 8.8], ["1395", "Schweppes Lemon CAN 330ml 24 Sleek", "330ml", 143, 8.8], ["4656", "Schweppes Tonic 330ml 24 Sleek CAN SF", "330ml", 143, 8.8], ["3696", "Schweppes Ginger Ale 330ml 24 C Sleek CAN", "330ml", 143, 8.8], ["7896", "Aquarius 330ml 24 Sleek CAN", "330ml", 143, 9.0], ["4229", "Coke 330ml (5+1)*4 Can", "330ml", 143, 9.0], ["4232", "Sprite 330ml (5+1)*4 Can", "330ml", 143, 9.0], ["4233", "Fanta Orange 330ml (5+1)*4 Can", "330ml", 143, 9.0], ["4234", "Fanta Punch 330ml (5+1)*4 Can", "330ml", 143, 9.0], ["4235", "Fanta Grape 330ml (5+1)*4 Can", "330ml", 143, 9.0], ["4326", "Monster Ultra Zero Sugar 355ml 24 CAN", "355ml", 130, 9.5], ["4327", "Monster Green 355ml 24 CAN", "355ml", 130, 9.1], ["2789", "Dasani Still 350ml 24 SW NP 4x6", "350ml", 105, 9.0], ["1742", "Coke 390ml 4x6P PET SF", "390ml", 96, 9.6], ["3926", "Aquarius 390ml - 12pack", "380ml", 175, 5.1], ["3801", "Coke 380ml 12pack", "380ml", 175, 4.7], ["2326", "Sprite 380ml - 12pack", "380ml", 175, 4.7], ["2327", "Fanta Orange 380ml - 12pack", "380ml", 175, 4.7], ["1271", "Coke 500ml - 12pack", "500ml", 132, 5.7], ["4894", "Samurai Strawberry 480ml 4X6", "480ml", 72, 13.0], ["9029", "Fuze Tea Lemongrass 485ml 4x6 PET SF", "485ml", 84, 13.0], ["9225", "Fuze Tea Jasmine Lychee Honey 485ml", "485ml", 84, 13.0], ["2613", "Fuze Tea Mixed Berry Tea 485ml 4x6", "485ml", 84, 13.0], ["2524", "Dasani 500ml - 12P", "500ml", 154, 6.27], ["2736", "Dasani 500ml 4X6P PET SF", "500ml", 84, 12.54], ["5500", "Dasani 500ml - 12P", "550ml", 154, 6.27], ["5501", "Dasani 500ml 4X6P PET SF", "550ml", 84, 12.54], ["4195", "Coke 600ml 24 NP 4x6 KH", "600ml", 54, 15.8], ["5801", "Coke 580ml 12pack", "580ml", 102, 7.5], ["1108", "Coke 1.5L 6", "1.5L", 100, 9.8], ["2090", "Sprite 1.5L 6", "1.5L", 100, 9.8], ["3089", "Fanta Orange 1.5L", "1.5L", 100, 9.8], ["3497", "Fanta Fruit Punch 1.5L", "1.5L", 100, 9.8], ["3214", "Fanta Grape 1.5L 6 NP SW", "1.5L", 100, 9.8], ["2724", "Dasani Still 1.5L 6 SW NP", "1.5L", 112, 9.4], ["1263", "Coke 2.25L 6", "2.25L", 64, 14.6], ["4883", "Sprite 2.25L 6 SW NP", "2.25L", 64, 14.6], ["2483", "Fanta Orange 2.25L 6 SW NP", "2.25L", 64, 14.6], ["6387", "Fanta Fruit Punch 2.25L 6 SW NP", "2.25L", 64, 14.6], ["1826", "Fanta Grape 2.25L 6 SW NP", "2.25L", 64, 14.6], ["1067", "Coke BIB 20L PM", "20L", 27, 26.0], ["2400", "Sprite BIB 10L PM", "10L", 48, 13.25], ["3300", "Fanta Orange BIB 10L PM", "10L", 48, 13.25], ["1371", "Coke 19L Premix", "19L", 20, 24.2], ["2070", "Sprite 19L Premix", "19L", 20, 24.2]];
+const search=document.getElementById('search'), qty=document.getElementById('qty');
+const list=document.getElementById('productList'), rows=document.getElementById('rows');
+let selected=null, entries=[];
+products.forEach(p=>{const o=document.createElement('option');o.value=p[0]+' — '+p[1];list.appendChild(o)});
+function findProduct(v){const s=v.trim().toLowerCase();return products.find(p=>p[0].toLowerCase()===s)||products.find(p=>(p[0]+' — '+p[1]).toLowerCase()===s)||products.find(p=>p[1].toLowerCase()===s)}
+function fmt(n,d=2){return Number(n).toLocaleString(undefined,{maximumFractionDigits:d})}
+function calculate(){
+ const p=findProduct(search.value), q=Number(qty.value);
+ if(!p){document.getElementById('meta').textContent='Please choose a valid product from the suggestions.';return false}
+ if(!Number.isInteger(q)||q<0||qty.value===''){document.getElementById('meta').textContent='Enter a whole-number quantity of cases (0 or more).';return false}
+ selected=p;const full=Math.floor(q/p[3]),loose=q%p[3], pallets=Math.ceil(q/p[3]),weight=q*p[4];
+ document.getElementById('cpp').textContent=p[3].toLocaleString();
+ document.getElementById('pallets').textContent=pallets.toLocaleString();
+ document.getElementById('weight').textContent=fmt(weight)+' kg';
+ document.getElementById('split').textContent=full+' + '+loose;
+ document.getElementById('meta').textContent=p[0]+' · '+p[1]+' · Pack size '+p[2]+' · Weight/case '+fmt(p[4])+' kg';
+ return true;
+}
+search.addEventListener('change',()=>{const p=findProduct(search.value);if(p)search.value=p[0]+' — '+p[1]});
+function processEntry(){
+ if(!calculate())return;
+ const q=Number(qty.value);
+ if(q<1){document.getElementById('meta').textContent='Enter a quantity greater than zero to add it to the calculation list.';qty.focus();return}
+ entries.push({p:selected,q});
+ render();
+ search.value='';
+ qty.value='';
+ selected=null;
+ document.getElementById('meta').textContent='Added successfully. Enter the next product code, then press Enter.';
+ search.focus();
+}
+document.getElementById('calc').addEventListener('click',processEntry);
+
+// Keyboard workflow: product code Enter -> quantity; quantity Enter -> calculate and add.
+search.addEventListener('keydown',e=>{
+ if(e.key==='Enter'){
+  e.preventDefault();
+  const p=findProduct(search.value);
+  if(!p){document.getElementById('meta').textContent='Product code not found. Please enter a valid code.';search.focus();return}
+  search.value=p[0]+' — '+p[1];
+  selected=p;
+  qty.focus();
+  qty.select();
+ }
+});
+qty.addEventListener('keydown',e=>{
+ if(e.key==='Enter'){
+  e.preventDefault();
+  processEntry();
+ }
+});
+function render(){rows.innerHTML='';if(!entries.length){rows.innerHTML='<tr><td colspan="6" class="empty">No products added yet.</td></tr>';return}
+ entries.forEach((e,i)=>{const tr=document.createElement('tr');const cells=[e.p[0],e.p[1],e.q.toLocaleString(),Math.ceil(e.q/e.p[3]).toLocaleString(),fmt(e.q*e.p[4])];cells.forEach((v,j)=>{const td=document.createElement('td');td.textContent=v;if(j>=2)td.className='num';tr.appendChild(td)});const td=document.createElement('td');const b=document.createElement('button');b.textContent='Remove';b.className='secondary';b.onclick=()=>{entries.splice(i,1);render()};td.appendChild(b);tr.appendChild(td);rows.appendChild(tr)})}
+document.getElementById('clear').onclick=()=>{entries=[];render()};
+document.getElementById('csv').onclick=()=>{if(!entries.length)return;const lines=[['Code','Product','Pack size','Qty cases','Cases per pallet','Pallets needed','Weight per case kg','Total weight kg'],...entries.map(e=>[e.p[0],e.p[1],e.p[2],e.q,e.p[3],Math.ceil(e.q/e.p[3]),e.p[4],(e.q*e.p[4]).toFixed(2)])];const csv=lines.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='pallet-calculation.csv';a.click();URL.revokeObjectURL(a.href)};
+</script></body></html>
